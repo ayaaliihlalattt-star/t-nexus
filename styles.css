@@ -1,0 +1,154 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-safe: var(--safe);
+  --color-neon: var(--neon);
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Cinematic dark cyberpunk environmental palette */
+  --background: oklch(0.12 0.02 240);
+  --foreground: oklch(0.96 0.01 200);
+  --card: oklch(0.16 0.03 240 / 60%);
+  --card-foreground: oklch(0.96 0.01 200);
+  --popover: oklch(0.14 0.03 240);
+  --popover-foreground: oklch(0.96 0.01 200);
+  --primary: oklch(0.82 0.18 195); /* neon cyan */
+  --primary-foreground: oklch(0.12 0.02 240);
+  --secondary: oklch(0.22 0.04 250);
+  --secondary-foreground: oklch(0.96 0.01 200);
+  --muted: oklch(0.2 0.03 245);
+  --muted-foreground: oklch(0.7 0.02 220);
+  --accent: oklch(0.7 0.25 340); /* neon magenta */
+  --accent-foreground: oklch(0.98 0.01 200);
+  --destructive: oklch(0.65 0.27 20);
+  --destructive-foreground: oklch(0.98 0.01 200);
+  --border: oklch(0.3 0.04 240 / 50%);
+  --input: oklch(0.25 0.04 240 / 60%);
+  --ring: oklch(0.82 0.18 195);
+
+  --safe: oklch(0.78 0.2 150);
+  --warn: oklch(0.85 0.18 90);
+  --danger: oklch(0.65 0.27 20);
+  --neon: oklch(0.82 0.18 195);
+
+  --gradient-hero: radial-gradient(ellipse at 20% 30%, oklch(0.82 0.18 195 / 0.25), transparent 50%),
+                   radial-gradient(ellipse at 80% 70%, oklch(0.7 0.25 340 / 0.25), transparent 50%);
+  --gradient-neon: linear-gradient(135deg, oklch(0.82 0.18 195), oklch(0.7 0.25 340));
+  --gradient-danger: linear-gradient(135deg, oklch(0.85 0.18 90), oklch(0.65 0.27 20));
+  --shadow-neon: 0 0 40px oklch(0.82 0.18 195 / 0.5), 0 0 80px oklch(0.82 0.18 195 / 0.2);
+  --shadow-magenta: 0 0 40px oklch(0.7 0.25 340 / 0.5);
+  --glass-bg: oklch(0.16 0.03 240 / 0.5);
+  --glass-border: oklch(0.82 0.18 195 / 0.2);
+}
+
+.dark { color-scheme: dark; }
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-display);
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at top, oklch(0.18 0.05 250 / 0.6), transparent 60%),
+      radial-gradient(ellipse at bottom, oklch(0.15 0.04 320 / 0.4), transparent 60%);
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid var(--glass-border);
+  }
+  .neon-text {
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 24px oklch(0.82 0.18 195 / 0.5));
+  }
+  .neon-glow { box-shadow: var(--shadow-neon); }
+  .magenta-glow { box-shadow: var(--shadow-magenta); }
+  .grid-bg {
+    background-image:
+      linear-gradient(oklch(0.82 0.18 195 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.82 0.18 195 / 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .scanline::before {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      oklch(0.82 0.18 195 / 0.04) 3px,
+      oklch(0.82 0.18 195 / 0.04) 4px
+    );
+    mix-blend-mode: overlay;
+  }
+  .text-glitch {
+    text-shadow:
+      2px 0 oklch(0.82 0.18 195 / 0.6),
+      -2px 0 oklch(0.7 0.25 340 / 0.6);
+  }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes float-up {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+}
+@keyframes scan {
+  0%, 100% { transform: translateY(-100%); }
+  50% { transform: translateY(100%); }
+}
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.animate-pulse-ring { animation: pulse-ring 2.4s cubic-bezier(0,0,0.2,1) infinite; }
+.animate-float-up { animation: float-up linear infinite; }
+.animate-scan { animation: scan 4s linear infinite; }
